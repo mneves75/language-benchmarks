@@ -1,8 +1,16 @@
 # Repository guidelines
 
-This repository implements one OU workload in C, Rust, Zig, Swift, V, and
-TypeScript/Bun. Read [README.md](README.md) for CLI/build policy and
-[DOCS/Engineering-Exec-Spec.md](DOCS/Engineering-Exec-Spec.md) for numerical invariants.
+Current version: **1.4.0**. This repository implements one scalar OU workload in
+C, Rust, Zig, Swift, V, and TypeScript/Bun — it is not a mobile application or
+Xcode project, so use the command-line toolchains through [build.sh](build.sh)
+(SwiftUI, simulator, and Expo workflows do not apply).
+
+Key references:
+- [README.md](README.md): prerequisites, strict build policy, exact CLI and output.
+- [Numerical specification](DOCS/Engineering-Exec-Spec.md): preserved stochastic model.
+- [Current run record](DOCS/Run-Record-2026-10-02.md): verified commands, measurements, limits.
+- [Learning guide](DOCS/learn/README.md): math and language walkthroughs.
+- [CHANGELOG.md](CHANGELOG.md): version history.
 
 ## Structure and ownership
 
@@ -13,7 +21,9 @@ TypeScript/Bun. Read [README.md](README.md) for CLI/build policy and
 - `DOCS/learn/`: tutorials; `DOCS/results/`: dated, reproducible raw measurements.
 - `VERSION`, Cargo package version, README, and CHANGELOG move together.
 - Build products and large local evidence belong in ignored `.scratch/` or `rust/target/`.
-  Never treat the legacy tracked `v/ou_bench` executable as current source evidence.
+  Read the recorded source/toolchain identity before reusing any performance claim;
+  the 2025 tables and legacy tracked `v/ou_bench` executable are historical artifacts,
+  never current source evidence.
 
 ## Required validation
 
