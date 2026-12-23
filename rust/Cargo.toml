@@ -9,3 +9,10 @@ opt-level = 3
 lto = true
 codegen-units = 1
 panic = "abort"
+
+[profile.fast-release]
+inherits = "release"
+opt-level = 2
+codegen-units = 256
+lto = false
+incremental = true
